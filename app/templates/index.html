@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DCM Shriram — Approval Register</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dcm-blue:#0094DE;
+    --dcm-teal:#07A792;
+    --dcm-gold:#FBAA00;
+    --amber:#0094DE;
+    --amber-bright:#07A792;
+    --paper:#F8F7F3;
+    --ink:#1B1E1C;
+    --ink-soft:#5B5F5A;
+    --tank-dark:#0A100E;
+    --tank-dark-2:#0F1917;
+    --steel:#2C3833;
+    --line:#DEDACD;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{
+    font-family:'IBM Plex Sans', sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+  }
+  .wrap{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    min-height:100vh;
+  }
+  @media (max-width: 880px){
+    .wrap{grid-template-columns: 1fr;}
+    .hero{min-height:280px;}
+  }
+
+  /* ---------- LEFT: form panel ---------- */
+  .panel{
+    background:var(--paper);
+    padding: 56px 64px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    position:relative;
+  }
+  .brandrow{
+    position:absolute;
+    top:40px; left:0; right:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .dcm-logo-svg{
+    width:190px;
+    height:auto;
+    flex-shrink:0;
+  }
+  .brandname{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:15.5px;
+    letter-spacing:.1em;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+  }
+  .brandname b{color:var(--ink); font-weight:600; font-size:17px;}
+
+  .formcol{max-width:440px; margin-top:26px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--dcm-teal);
+    margin:0 0 14px 0;
+  }
+  h1{
+    font-family:'IBM Plex Sans', sans-serif;
+    font-weight:700;
+    font-size:34px;
+    line-height:1.1;
+    white-space:nowrap;
+    margin:0 0 34px 0;
+    color:var(--ink);
+  }
+  .sub{
+    color:var(--ink-soft);
+    font-size:15px;
+    line-height:1.5;
+    margin:0 0 34px 0;
+    max-width:340px;
+  }
+  label{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:8px;
+  }
+  .field{margin-bottom:20px;}
+  input{
+    width:100%;
+    padding:13px 14px;
+    border:1.5px solid var(--line);
+    border-radius:6px;
+    background:#fff;
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:15px;
+    color:var(--ink);
+    outline:none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  input::placeholder{color:#B7B2A2;}
+  input:focus{
+    border-color: var(--amber);
+    box-shadow: 0 0 0 3px rgba(0,148,222,0.15);
+  }
+  .role-select{
+    display:flex; gap:8px; flex-wrap:wrap; margin-bottom:26px;
+  }
+  .role-chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:.04em;
+    padding:8px 12px;
+    border-radius:20px;
+    border:1.5px solid var(--line);
+    background:#fff;
+    color:var(--ink-soft);
+    cursor:pointer;
+    transition: all .15s ease;
+  }
+  .role-chip.active{
+    border-color:var(--amber);
+    color:var(--amber);
+    background:rgba(0,148,222,0.08);
+    font-weight:500;
+  }
+  button.signin{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:6px;
+    background:var(--amber);
+    color:#fff;
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:15.5px;
+    font-weight:600;
+    cursor:pointer;
+    transition: background .15s ease, transform .1s ease;
+  }
+  button.signin:hover{background:#0080c2;}
+  button.signin:active{transform: scale(0.99);}
+
+  .foot{
+    margin-top:22px;
+    padding-top:18px;
+    border-top:1px solid var(--line);
+    font-size:12.5px;
+    color:var(--ink-soft);
+    line-height:1.6;
+  }
+  .foot b{color:var(--ink);}
+
+  /* seal stamp */
+  .seal{
+    position:absolute;
+    bottom:44px; left:64px;
+    width:74px; height:74px;
+    border-radius:50%;
+    border:2px solid var(--dcm-gold);
+    display:flex; align-items:center; justify-content:center;
+    transform: rotate(-8deg);
+    opacity:0.9;
+  }
+  .seal-inner{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:8px;
+    letter-spacing:.06em;
+    text-align:center;
+    color:var(--dcm-gold);
+    text-transform:uppercase;
+    line-height:1.3;
+  }
+
+  /* ---------- RIGHT: hero panel ---------- */
+  .hero{
+    background:
+      linear-gradient(180deg, rgba(6,10,9,0.55) 0%, rgba(5,9,8,0.72) 55%, rgba(4,7,6,0.96) 100%),
+      url("static/hero-plant.webp");
+    background-size: 180%;
+    background-position: 70% 40%;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    padding:56px;
+    color:#EDEAE0;
+  }
+  .tanks-svg{
+    position:absolute;
+    top:0; right:0;
+    width:100%; height:100%;
+    opacity:0.5;
+  }
+  .chain{
+    position:relative;
+    z-index:2;
+    margin-bottom:40px;
+  }
+  .chain-row{
+    display:flex;
+    align-items:center;
+    gap:0;
+    margin-bottom:22px;
+  }
+  .node{
+    width:18px;height:18px;border-radius:50%;
+    background:var(--tank-dark-2);
+    border:2.5px solid #6B776F;
+    flex-shrink:0;
+    position:relative;
+    z-index:2;
+  }
+  .node.lit{
+    border-color: var(--dcm-gold);
+    background: var(--dcm-gold);
+    box-shadow: 0 0 22px rgba(251,170,0,0.9), 0 0 8px rgba(251,170,0,1);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  .node.lit.delay1{animation-delay:.8s;}
+  .node.lit.delay2{animation-delay:1.6s;}
+  @keyframes pulse{
+    0%,100%{box-shadow: 0 0 14px rgba(251,170,0,0.6);}
+    50%{box-shadow: 0 0 28px rgba(251,170,0,1);}
+  }
+  .connector{
+    width:56px; height:2px;
+    background: linear-gradient(90deg, #4A554F, #4A554F);
+    position:relative;
+  }
+  .role-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:#9BA39B;
+    margin-left:14px;
+    white-space:nowrap;
+  }
+  .eyebrow2{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--dcm-teal);
+    margin:0 0 14px 0;
+    position:relative; z-index:2;
+  }
+  .hero h2{
+    font-family:'IBM Plex Sans', sans-serif; font-weight:700;
+    font-weight:500;
+    font-size:32px;
+    line-height:1.15;
+    margin:0 0 16px 0;
+    max-width:480px;
+    position:relative; z-index:2;
+    color:#fff;
+  }
+  .hero p{
+    font-size:14.5px;
+    line-height:1.6;
+    color:#B9C0BA;
+    max-width:420px;
+    margin:0;
+    position:relative; z-index:2;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- LEFT PANEL -->
+  <div class="panel">
+    <div class="brandrow">
+      <img class="dcm-logo-svg" src="static/dcm-logo.svg" alt="DCM Shriram">
+    </div>
+
+    <form class="formcol" action="/login" method="post">
+      <p class="eyebrow">Approval Register</p>
+
+      {% if error %}
+      <div id="error-message" style="color:#C0392B; font-size:13.5px; margin-bottom:16px; line-height:1.5;">{{ error }}</div>
+      {% else %}
+      <div id="error-message" style="display:none; color:#C0392B; font-size:13.5px; margin-bottom:16px; line-height:1.5;"></div>
+      {% endif %}
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="text" name="email" placeholder="you@dcmshriram.local">
+      </div>
+      <div class="field">
+        <label for="pass">Password</label>
+        <input id="pass" type="password" name="password" placeholder="••••••••">
+      </div>
+
+      <label>Signing in as</label>
+      <div class="role-select">
+        <div class="role-chip active">Initiator</div>
+        <div class="role-chip">Authority 1</div>
+        <div class="role-chip">Authority 2</div>
+        <div class="role-chip">Unit Head</div>
+      </div>
+
+      <button type="submit" class="signin">Sign in</button>
+
+      <div class="foot">
+        Session auto-expires after 30 minutes of inactivity.<br>
+        Every sign-in and every signature is <b>logged for accountability.</b>
+      </div>
+    </form>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="hero">
+
+    <p class="eyebrow2">Sequential Approval Workflow</p>
+    <h2>Initiator → Authority 1 → Authority 2</h2>
+
+    <div class="chain">
+      <div class="chain-row">
+        <div class="node lit"></div>
+        <div class="connector"></div>
+        <div class="node lit delay1"></div>
+        <div class="connector"></div>
+        <div class="node lit delay2"></div>
+        <span class="role-label">DRAFT → SUBMITTED → APPROVED</span>
+      </div>
+    </div>
+
+    <p>No entry moves forward without a signature. No signature can be edited once given. Every action is logged, in order, for the unit's record.</p>
+  </div>
+
+</div>
+
+</body>
+</html>

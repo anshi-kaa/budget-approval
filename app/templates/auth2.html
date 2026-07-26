@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DCM Shriram — Register</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dcm-blue:#0094DE;
+    --dcm-teal:#07A792;
+    --dcm-gold:#FBAA00;
+    --red:#C0392B;
+    --paper:#F8F7F3;
+    --card:#FFFFFF;
+    --ink:#1B1E1C;
+    --ink-soft:#5B5F5A;
+    --line:#E4E0D4;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'IBM Plex Sans', sans-serif;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(0,148,222,0.04) 0%, transparent 40%),
+      radial-gradient(circle at 0% 100%, rgba(251,170,0,0.05) 0%, transparent 45%),
+      var(--paper);
+    color:var(--ink);
+    min-height:100vh;
+  }
+
+  /* ---------------- TOP NAV ---------------- */
+  .topnav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 44px;
+    background:var(--card);
+    border-bottom:3px solid var(--dcm-blue);
+    box-shadow:0 2px 12px rgba(20,25,22,0.05);
+    position:relative;
+    z-index:2;
+  }
+  .dcm-logo{width:150px; height:auto;}
+  .nav-right{
+    display:flex;
+    align-items:center;
+    gap:16px;
+  }
+  .role-pill{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--dcm-blue);
+    background:rgba(0,148,222,0.1);
+    border:1px solid rgba(0,148,222,0.3);
+    padding:6px 12px;
+    border-radius:20px;
+  }
+  .user-name{
+    font-size:14px;
+    font-weight:500;
+    color:var(--ink);
+  }
+  .signout{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:.06em;
+    color:var(--ink-soft);
+    text-decoration:none;
+    border:1px solid var(--line);
+    padding:7px 14px;
+    border-radius:6px;
+    cursor:pointer;
+    background:transparent;
+  }
+  .signout:hover{border-color:var(--ink-soft);}
+
+  /* ---------------- BUDGET OVERVIEW ---------------- */
+  .budget-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:24px 30px;
+    margin-bottom:30px;
+    box-shadow:0 1px 3px rgba(20,25,22,0.04), 0 8px 24px rgba(20,25,22,0.05);
+  }
+  .budget-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:16px;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .budget-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--dcm-teal);
+  }
+  .budget-fy{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+  }
+  .budget-figures{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:24px;
+    margin-bottom:18px;
+  }
+  @media (max-width: 640px){
+    .budget-figures{grid-template-columns:1fr;}
+  }
+  .budget-figure .fig-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:5px;
+  }
+  .budget-figure .fig-value{
+    font-size:22px;
+    font-weight:700;
+    letter-spacing:-.01em;
+  }
+  .budget-figure.total .fig-value{color:var(--ink);}
+  .budget-figure.spent .fig-value{color:var(--dcm-blue);}
+  .budget-figure.remaining .fig-value{color:var(--dcm-teal);}
+
+  .budget-bar-track{
+    width:100%;
+    height:10px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:20px;
+    overflow:hidden;
+  }
+  .budget-bar-fill{
+    height:100%;
+    background: linear-gradient(90deg, var(--dcm-blue), var(--dcm-teal));
+    border-radius:20px;
+  }
+  .budget-bar-note{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    margin-top:8px;
+  }
+  .budget-bar-note b{color:var(--ink); font-weight:600;}
+
+  .page{
+    max-width:1160px;
+    margin:0 auto;
+    padding:40px;
+  }
+  .pagehead{
+    margin-bottom:30px;
+    padding-bottom:20px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--dcm-teal);
+    margin:0 0 8px 0;
+  }
+  h1{
+    font-size:30px;
+    font-weight:700;
+    margin:0;
+    letter-spacing:-.01em;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns: 400px 1fr;
+    gap:28px;
+    align-items:start;
+  }
+  @media (max-width: 880px){
+    .grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------------- TABS ---------------- */
+  .tabs{
+    display:flex;
+    gap:6px;
+    margin-bottom:22px;
+    border-bottom:1px solid var(--line);
+  }
+  .tab{
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:14px;
+    font-weight:500;
+    color:var(--ink-soft);
+    background:transparent;
+    border:none;
+    padding:10px 4px;
+    margin-right:22px;
+    cursor:pointer;
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .tab::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:-1px;
+    height:2px;
+    background:transparent;
+  }
+  .tab.active{color:var(--ink);}
+  .tab.active::after{background:var(--dcm-blue);}
+  .tab-count{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:2px 8px;
+    color:var(--ink-soft);
+  }
+  .tab.active .tab-count{color:var(--dcm-blue); border-color:rgba(0,148,222,0.3); background:rgba(0,148,222,0.08);}
+
+  .tabpanel{display:none;}
+  .tabpanel.active{display:block;}
+
+  /* ---------------- FILTERS ---------------- */
+  .filters{
+    display:flex;
+    gap:10px;
+    margin-bottom:18px;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+  .filter-search{
+    flex:1;
+    min-width:180px;
+    padding:10px 13px;
+    border:1.5px solid var(--line);
+    border-radius:6px;
+    background:var(--card);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:13.5px;
+    outline:none;
+  }
+  .filter-select, .filter-date{
+    padding:10px 12px;
+    border:1.5px solid var(--line);
+    border-radius:6px;
+    background:var(--card);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:13px;
+    color:var(--ink);
+    outline:none;
+  }
+  .filter-to{font-size:12.5px; color:var(--ink-soft);}
+  .filter-search:focus, .filter-select:focus, .filter-date:focus{
+    border-color:var(--dcm-blue);
+    box-shadow:0 0 0 3px rgba(0,148,222,0.12);
+  }
+
+  /* ---------------- REGISTER TABLE ---------------- */
+  .register-table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 1px 3px rgba(20,25,22,0.04), 0 8px 24px rgba(20,25,22,0.05);
+  }
+  .register-table thead th{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    text-align:left;
+    padding:13px 16px;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  .register-table tbody td{
+    padding:14px 16px;
+    font-size:13.5px;
+    border-bottom:1px solid var(--line);
+  }
+  .register-table tbody tr:last-child td{border-bottom:none;}
+  .register-table tbody tr:hover{background:rgba(0,148,222,0.03);}
+  .register-table td.mono{font-family:'IBM Plex Mono', monospace; font-size:12.5px;}
+  .register-table td.right{text-align:right;}
+  .register-table .status{font-size:10px; padding:4px 10px;}
+
+  @media (max-width:720px){
+    .register-table{display:block; overflow-x:auto;}
+  }
+
+  .list-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:16px;
+  }
+  .list-head h2{font-size:16px; font-weight:600; margin:0;}
+  .list-count{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--ink-soft);
+  }
+
+  .approval-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:26px 28px;
+    margin-bottom:18px;
+    box-shadow:0 1px 3px rgba(20,25,22,0.04), 0 8px 24px rgba(20,25,22,0.05);
+  }
+  .approval-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .approval-pr{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:15px;
+    font-weight:600;
+    margin-bottom:4px;
+  }
+  .approval-meta{
+    font-size:12.5px;
+    color:var(--ink-soft);
+  }
+  .approval-meta b{color:var(--ink); font-weight:600;}
+
+  .approval-figures{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:20px;
+    padding:16px 18px;
+    background:var(--paper);
+    border-radius:8px;
+    margin-bottom:16px;
+  }
+  @media (max-width:560px){
+    .approval-figures{grid-template-columns:1fr 1fr;}
+  }
+  .approval-fig{display:flex; flex-direction:column; gap:4px;}
+  .af-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .af-value{font-size:16px; font-weight:600;}
+
+  .approval-remarks{margin-bottom:16px;}
+  .approval-remarks p{
+    margin:6px 0 0 0;
+    font-size:14px;
+    line-height:1.5;
+    color:var(--ink);
+  }
+
+  .over-budget-flag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:#8a4b00;
+    background:rgba(251,170,0,0.12);
+    border:1px solid rgba(251,170,0,0.4);
+    border-radius:6px;
+    padding:10px 14px;
+    margin-bottom:16px;
+  }
+
+  .approval-actions{
+    display:flex;
+    gap:12px;
+  }
+  .btn-approve{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:6px;
+    background:var(--dcm-teal);
+    color:#fff;
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow:0 2px 8px rgba(7,167,146,0.25);
+    transition:background .15s ease, transform .1s ease;
+  }
+  .btn-approve:hover{background:#068f7f;}
+  .btn-approve:active{transform:scale(0.99);}
+
+  .btn-reject{
+    flex:1;
+    padding:12px;
+    border:1.5px solid var(--red);
+    border-radius:6px;
+    background:transparent;
+    color:var(--red);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .15s ease;
+  }
+  .btn-reject:hover{background:rgba(192,57,43,0.06);}
+
+  .reject-box{
+    display:none;
+    margin-top:16px;
+    padding-top:16px;
+    border-top:1px dashed var(--line);
+  }
+  .reject-box.open{display:block;}
+  .reject-box label{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--red);
+    margin-bottom:8px;
+  }
+  .reject-box textarea{
+    width:100%;
+    min-height:70px;
+    padding:11px 13px;
+    border:1.5px solid var(--line);
+    border-radius:6px;
+    background:var(--paper);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:14px;
+    color:var(--ink);
+    outline:none;
+    resize:vertical;
+    margin-bottom:10px;
+  }
+  .reject-box textarea:focus{
+    border-color:var(--red);
+    box-shadow:0 0 0 3px rgba(192,57,43,0.12);
+    background:#fff;
+  }
+  .btn-confirm-reject{
+    padding:10px 18px;
+    border:none;
+    border-radius:6px;
+    background:var(--red);
+    color:#fff;
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:13.5px;
+    font-weight:600;
+    cursor:pointer;
+  }
+
+  /* ---------------- FORM CARD ---------------- */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:30px;
+    box-shadow:0 1px 3px rgba(20,25,22,0.04), 0 8px 24px rgba(20,25,22,0.05);
+  }
+  .card h2{
+    font-size:16px;
+    font-weight:600;
+    margin:0 0 4px 0;
+  }
+  .card .card-sub{
+    font-size:13px;
+    color:var(--ink-soft);
+    margin:0 0 22px 0;
+  }
+  .srno-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    background:var(--paper);
+    border:1px dashed var(--line);
+    border-left:3px solid var(--dcm-gold);
+    border-radius:6px;
+    padding:9px 12px;
+    margin-bottom:20px;
+  }
+  .srno-tag b{color:var(--ink); font-weight:600;}
+
+  label{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:7px;
+  }
+  .field{margin-bottom:16px;}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  input, textarea{
+    width:100%;
+    padding:11px 13px;
+    border:1.5px solid var(--line);
+    border-radius:6px;
+    background:var(--paper);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:14px;
+    color:var(--ink);
+    outline:none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  textarea{resize:vertical; min-height:64px; font-family:'IBM Plex Sans', sans-serif;}
+  input:focus, textarea:focus{
+    border-color: var(--dcm-blue);
+    box-shadow: 0 0 0 3px rgba(0,148,222,0.14);
+    background:#fff;
+  }
+  input::placeholder, textarea::placeholder{color:#B0AC9C;}
+
+  button.submit{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:6px;
+    background:var(--dcm-blue);
+    color:#fff;
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:14.5px;
+    font-weight:600;
+    cursor:pointer;
+    margin-top:6px;
+    box-shadow:0 2px 8px rgba(0,148,222,0.25);
+    transition:background .15s ease, transform .1s ease;
+  }
+  button.submit:hover{background:#0080c2;}
+  button.submit:active{transform:scale(0.99);}
+
+  .sign-note{
+    font-size:11.5px;
+    color:var(--ink-soft);
+    text-align:center;
+    margin-top:12px;
+    line-height:1.5;
+  }
+
+  /* ---------------- ENTRIES LIST ---------------- */
+  .list-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:14px;
+  }
+  .list-head h2{font-size:16px; font-weight:600; margin:0;}
+  .list-count{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--ink-soft);
+  }
+
+  .entry-row{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:16px 20px;
+    margin-bottom:10px;
+    display:grid;
+    grid-template-columns: 90px 1fr auto auto;
+    align-items:center;
+    gap:16px;
+    box-shadow:0 1px 2px rgba(20,25,22,0.03);
+    transition: box-shadow .15s ease, transform .15s ease;
+  }
+  .entry-row:hover{
+    box-shadow:0 4px 14px rgba(20,25,22,0.07);
+    transform:translateY(-1px);
+  }
+  @media (max-width: 640px){
+    .entry-row{grid-template-columns:1fr; text-align:left;}
+  }
+  .entry-pr{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    font-weight:500;
+    color:var(--ink);
+  }
+  .entry-mid .entry-remarks{
+    font-size:13.5px;
+    color:var(--ink);
+    margin-bottom:3px;
+  }
+  .entry-meta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+  }
+  .entry-cost{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13.5px;
+    font-weight:500;
+    text-align:right;
+  }
+  .status{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    padding:5px 11px;
+    border-radius:20px;
+    white-space:nowrap;
+  }
+  .status.pending1{color:var(--dcm-blue); background:rgba(0,148,222,0.1); border:1px solid rgba(0,148,222,0.3);}
+  .status.pending2{color:var(--dcm-teal); background:rgba(7,167,146,0.1); border:1px solid rgba(7,167,146,0.3);}
+  .status.completed{color:#8a6d00; background:rgba(251,170,0,0.14); border:1px solid rgba(251,170,0,0.4);}
+  .status.rejected{color:var(--red); background:rgba(192,57,43,0.08); border:1px solid rgba(192,57,43,0.3);}
+
+  .rejected-note{
+    grid-column: 1 / -1;
+    font-size:12.5px;
+    color:var(--red);
+    background:rgba(192,57,43,0.06);
+    border-left:3px solid var(--red);
+    padding:8px 12px;
+    border-radius:4px;
+    margin-top:4px;
+  }
+  .rejected-note b{font-weight:600;}
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <svg class="dcm-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 178 92">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #0094d9;
+      }
+
+      .cls-1, .cls-2 {
+        stroke-width: 0px;
+      }
+
+      .cls-2 {
+        fill: #626366;
+      }
+    </style>
+  </defs>
+  <path class="cls-2" d="M149.8,61.4v-2.2h2.6l-2.6-5.9v-3.2h0c.5,0,.9,0,1.2.2.3.2.6.4.8.6.2.2.4.5.5.8.1.3.3.7.5,1.1l4.6,9.4c.4.7.5,1.2.5,1.6s-.2.6-.5.9c-.3.3-.8.4-1.2.4s-.5,0-.7-.1c-.2,0-.4-.2-.5-.3s-.3-.4-.4-.7-.3-.6-.4-.8l-.8-1.8h-3.6ZM166.6,62.7l-2.8-9.2v10c0,.6-.2,1-.5,1.2-.3.3-.7.4-1.2.4s-.9-.1-1.2-.4c-.3-.3-.5-.7-.5-1.2v-11.5c0-.6.2-1.1.6-1.3.4-.2.9-.3,1.6-.3h1.1c.7,0,1.1,0,1.4.1.3,0,.5.3.7.5.1.3.3.7.5,1.3l2.6,7.9,2.6-7.9c.2-.6.3-1,.5-1.3.1-.3.4-.4.7-.5.3,0,.8-.1,1.4-.1h1.1c.7,0,1.2.1,1.6.3.4.2.6.6.6,1.3v11.5c0,.6-.2,1-.5,1.2-.3.3-.7.4-1.2.4s-.9-.1-1.2-.4c-.3-.3-.5-.7-.5-1.2v-10l-2.8,9.2c-.2.6-.3,1-.5,1.3-.1.3-.3.5-.6.8-.3.2-.7.3-1.3.3s-.8,0-1.1-.2c-.3-.1-.5-.3-.7-.6-.2-.2-.3-.5-.4-.8,0-.3-.2-.6-.3-.9ZM149.8,50.2v3.2h0c0,0-2.6,5.9-2.6,5.9h2.6v2.2h-3.6l-.8,1.9c-.3.7-.6,1.2-.8,1.5-.2.3-.6.4-1.1.4s-.8-.1-1.2-.4c-.3-.3-.5-.6-.5-.9s0-.4.1-.6c0-.2.2-.5.4-.9l4.5-9.4c.1-.3.3-.6.5-1,.2-.4.4-.7.6-.9.2-.2.5-.5.8-.6.3-.2.7-.2,1.2-.2h0ZM132.4,59.3v-2.7c.7,0,1.3,0,1.8-.2.6-.1,1-.3,1.3-.6.3-.3.5-.7.5-1.2s-.1-.8-.4-1.1c-.2-.3-.6-.5-1-.7-.4-.1-1.1-.2-2.2-.2v-2.2h.8c.8,0,1.5,0,2.1,0,.6,0,1.1.2,1.5.3.6.2,1,.5,1.5.8.4.4.7.8,1,1.2.2.5.3,1,.3,1.5,0,1.1-.4,1.9-1.1,2.6-.7.6-1.9,1.1-3.4,1.4.6.3,1.2.7,1.8,1.2.6.5,1.1,1.1,1.5,1.7s.8,1.2,1.1,1.7c.3.5.4.8.4,1s0,.4-.2.6c-.1.2-.3.3-.6.4-.3.1-.6.2-.9.2s-.7,0-1-.2c-.3-.2-.5-.4-.7-.6-.2-.2-.5-.6-.8-1l-1.4-2c-.5-.7-1-1.3-1.4-1.6-.2-.1-.3-.3-.5-.4ZM132.4,50.4v2.2c0,0-.2,0-.3,0h-3.3v4h3.2c.1,0,.3,0,.4,0v2.7c-.3-.2-.5-.3-.8-.4-.4-.1-.9-.2-1.6-.2h-1.3v4.7c0,.6-.2,1.1-.5,1.4-.3.3-.8.4-1.3.4s-1-.2-1.3-.5c-.3-.3-.5-.7-.5-1.3v-11.2c0-.6.2-1.1.5-1.4s.9-.4,1.7-.4h5ZM106.9,59.3v-2.7c.7,0,1.3,0,1.8-.2.6-.1,1-.3,1.3-.6.3-.3.5-.7.5-1.2s-.1-.8-.4-1.1c-.2-.3-.6-.5-1-.7-.4-.1-1.1-.2-2.2-.2v-2.2h.8c.8,0,1.5,0,2.1,0,.6,0,1.1.2,1.5.3.6.2,1,.5,1.5.8.4.4.7.8,1,1.2.2.5.3,1,.3,1.5,0,1.1-.4,1.9-1.1,2.6-.7.6-1.9,1.1-3.4,1.4.6.3,1.2.7,1.8,1.2.6.5,1.1,1.1,1.5,1.7s.8,1.2,1.1,1.7c.3.5.4.8.4,1s0,.4-.2.6c-.1.2-.3.3-.6.4-.3.1-.6.2-.9.2s-.7,0-1-.2c-.3-.2-.5-.4-.7-.6-.2-.2-.5-.6-.8-1l-1.4-2c-.5-.7-1-1.3-1.4-1.6-.2-.1-.3-.3-.5-.4h0ZM117.7,63.4v-11.4c0-.6.2-1,.5-1.3.3-.3.8-.4,1.3-.4s1,.1,1.3.4c.3.3.5.7.5,1.3v11.4c0,.6-.2,1-.5,1.3s-.8.4-1.3.4-.9-.1-1.3-.4c-.3-.3-.5-.7-.5-1.3ZM9.1,50.4c.9,0,1.7.1,2.4.3.9.2,1.6.5,2.4,1,1.8,1.3,2.8,3.3,2.8,5.9s0,1.7-.3,2.4c-.2.7-.5,1.4-.9,1.9-.4.6-.9,1.1-1.5,1.5-.5.4-1,.6-1.6.8-.6.2-1.2.4-1.8.4-.5,0-1,.1-1.6.1v-2.4c0,0,.1,0,.2,0,.3,0,.7,0,1-.2.4-.1.7-.3.9-.4,1.2-.8,1.8-2.3,1.8-4.3s-.3-2.5-.8-3.2c-.5-.7-1.2-1.2-1.9-1.4-.4,0-.8-.2-1.2-.2v-2.4h0ZM106.9,50.4v2.2c0,0-.2,0-.3,0h-3.3v4h3.2c.1,0,.3,0,.4,0v2.7c-.3-.2-.5-.3-.8-.4-.4-.1-.9-.2-1.6-.2h-1.3v4.7c0,.6-.2,1.1-.5,1.4-.3.3-.8.4-1.3.4s-1-.2-1.3-.5c-.3-.3-.5-.7-.5-1.3v-11.2c0-.6.2-1.1.5-1.4s.9-.4,1.7-.4h5ZM34.8,60.3c0,.5-.1,1-.4,1.5-.3.5-.7,1.1-1.3,1.6-.6.5-1.3.9-2.3,1.3-.9.3-2,.5-3.2.5s-1.8,0-2.5-.2c-.8-.1-1.5-.4-2.1-.7-.6-.3-1.2-.7-1.7-1.2-.5-.5-.9-1-1.2-1.5-.3-.6-.6-1.2-.7-1.8-.2-.6-.2-1.3-.2-2,0-1.2.2-2.2.6-3.1.4-.9,1-1.7,1.8-2.4.8-.7,1.7-1.2,2.7-1.5,1-.3,2.1-.5,3.3-.5s2.7.2,3.8.7c1.1.5,2,1,2.6,1.7.6.7.9,1.3.9,2s-.1.6-.4.9c-.3.3-.6.4-1,.4s-.8,0-1-.3c-.2-.2-.5-.5-.8-.9-.5-.7-1-1.3-1.6-1.6-.6-.4-1.4-.5-2.3-.5-1.5,0-2.6.5-3.5,1.4-.9.9-1.3,2.2-1.3,3.9s.2,2.1.6,2.8c.4.7.9,1.3,1.6,1.7.7.4,1.5.6,2.5.6s1.9-.2,2.6-.6c.7-.4,1.2-1,1.6-1.8.2-.4.3-.7.6-.9.2-.2.6-.4,1.1-.4s.8.1,1.1.4c.3.2.5.5.5.9h0ZM44,62.7l-2.8-9.2v10c0,.6-.2,1-.5,1.2-.3.3-.7.4-1.2.4s-.9-.1-1.2-.4c-.3-.3-.5-.7-.5-1.2v-11.5c0-.6.2-1.1.6-1.3.4-.2.9-.3,1.6-.3h1.1c.7,0,1.1,0,1.4.1.3,0,.5.3.7.5.1.3.3.7.5,1.3l2.6,7.9,2.6-7.9c.2-.6.3-1,.5-1.3.1-.3.4-.4.7-.5.3,0,.8-.1,1.4-.1h1.1c.7,0,1.2.1,1.6.3.4.2.6.6.6,1.3v11.5c0,.6-.2,1-.5,1.2-.3.3-.7.4-1.2.4s-.9-.1-1.2-.4c-.3-.3-.5-.7-.5-1.2v-10l-2.8,9.2c-.2.6-.3,1-.5,1.3-.1.3-.3.5-.6.8-.3.2-.7.3-1.3.3s-.8,0-1.1-.2c-.3-.1-.5-.3-.7-.6-.2-.2-.3-.5-.4-.8,0-.3-.2-.6-.3-.9h0ZM78.1,60.5c0,.9-.3,1.7-.8,2.4-.5.7-1.3,1.2-2.4,1.6-1.1.4-2.3.6-3.8.6s-3.2-.3-4.3-.8c-.8-.4-1.5-.9-2-1.6-.5-.6-.8-1.3-.8-1.9s.2-.7.5-.9c.3-.3.7-.4,1.1-.4s.7.1,1,.3c.3.2.5.5.7.9.2.5.5.8.7,1.2.3.3.6.6,1.1.8.5.2,1.1.3,1.9.3s1.9-.2,2.6-.6c.7-.4,1-.9,1-1.5s-.2-.9-.5-1.2c-.4-.3-.8-.5-1.4-.7-.6-.2-1.3-.3-2.3-.5-1.3-.2-2.3-.5-3.2-.9-.9-.3-1.5-.8-2-1.3-.5-.6-.8-1.3-.8-2.1s.3-1.5.8-2.1c.5-.6,1.3-1.1,2.3-1.4s2.2-.5,3.5-.5,2,.1,2.8.3c.8.2,1.4.5,2,.9.5.4.9.7,1.1,1.2.2.4.4.8.4,1.2s-.2.7-.5.9c-.3.3-.7.4-1.1.4s-.7,0-.9-.3c-.2-.2-.4-.4-.7-.8-.3-.5-.7-1-1.2-1.3-.4-.3-1.2-.5-2.2-.5s-1.7.2-2.2.5c-.6.3-.8.7-.8,1.2s0,.5.3.7c.2.2.5.4.8.5.3.1.7.3,1,.4.3,0,.9.2,1.7.4,1,.2,1.9.4,2.7.6.8.2,1.5.5,2.1.8.6.3,1,.7,1.3,1.2.3.5.5,1.1.5,1.9h0ZM84.7,51.9v4.2h7.7v-4.2c0-.6.2-1,.5-1.3.3-.3.8-.4,1.3-.4s1,.1,1.3.4c.3.3.5.7.5,1.3v11.4c0,.6-.2,1-.5,1.3s-.8.4-1.3.4-1-.1-1.3-.4c-.3-.3-.5-.7-.5-1.3v-4.9h-7.7v4.9c0,.6-.2,1-.5,1.3-.3.3-.8.4-1.3.4s-1-.1-1.3-.4c-.3-.3-.5-.7-.5-1.3v-11.4c0-.6.2-1,.5-1.3s.7-.4,1.3-.4,1,.1,1.3.4c.3.3.5.7.5,1.3ZM3.8,50.4h4.7c.2,0,.5,0,.7,0v2.4c-.5,0-1,0-1.6,0h-2.4v9.8h2.7c.5,0,.9,0,1.2,0v2.4c-.2,0-.4,0-.6,0H3.9c-.6,0-1.1,0-1.5-.2-.3-.2-.5-.4-.6-.7-.1-.3-.2-.7-.2-1.1v-10.6c0-.6.2-1.1.5-1.4.3-.3.9-.4,1.7-.4Z"/>
+  <path class="cls-1" d="M125.3,83.1v-2.7c.7,0,1.3,0,1.8-.2.6-.1,1-.3,1.3-.6.3-.3.5-.7.5-1.2s-.1-.8-.4-1.1c-.2-.3-.6-.5-1-.7-.4-.1-1.1-.2-2.2-.2v-2.2h.8c.8,0,1.5,0,2.1,0,.6,0,1.1.2,1.5.3.6.2,1,.5,1.5.8.4.4.7.8,1,1.2.2.5.3,1,.3,1.5,0,1.1-.4,1.9-1.1,2.6-.7.6-1.9,1.1-3.4,1.4.6.3,1.2.7,1.8,1.2.6.5,1.1,1.1,1.5,1.7.5.6.8,1.2,1.1,1.7.3.5.4.8.4,1s0,.4-.2.6c-.1.2-.3.3-.6.4-.3.1-.6.2-.9.2s-.7,0-1-.2c-.3-.2-.5-.4-.7-.6-.2-.2-.5-.6-.8-1l-1.4-2c-.5-.7-1-1.3-1.4-1.6-.2-.1-.3-.3-.5-.4ZM125.3,74.3v2.2c0,0-.2,0-.3,0h-3.3v4h3.2c.1,0,.3,0,.4,0v2.7c-.3-.2-.5-.3-.8-.4-.4-.1-.9-.2-1.6-.2h-1.3v4.7c0,.6-.2,1.1-.5,1.4-.3.3-.8.4-1.3.4s-1-.2-1.3-.5c-.3-.3-.5-.7-.5-1.3v-11.2c0-.6.2-1.1.5-1.4.3-.3.9-.4,1.7-.4h5ZM107.3,85.3v-2.2h2.6l-2.6-5.9v-3.2c.5,0,.9,0,1.2.2s.6.4.8.6c.2.2.4.5.5.8.1.3.3.7.5,1.1l4.6,9.4c.4.7.5,1.2.5,1.6s-.2.6-.5.9c-.3.3-.8.4-1.2.4s-.5,0-.7-.1c-.2,0-.4-.2-.5-.3-.1-.1-.3-.4-.4-.7-.2-.3-.3-.6-.4-.8l-.8-1.8h-3.6ZM60.2,84.4c0,.9-.3,1.7-.8,2.4-.5.7-1.3,1.2-2.4,1.6-1.1.4-2.3.6-3.8.6s-3.2-.3-4.3-.8c-.8-.4-1.5-.9-2-1.6-.5-.6-.8-1.3-.8-1.9s.2-.7.5-.9c.3-.3.7-.4,1.1-.4s.7.1,1,.3c.3.2.5.5.7.9.2.5.5.8.7,1.2.3.3.6.6,1.1.8.5.2,1.1.3,1.9.3s1.9-.2,2.6-.6c.7-.4,1-.9,1-1.5s-.2-.9-.5-1.2c-.4-.3-.8-.5-1.4-.7-.6-.2-1.3-.3-2.3-.5-1.3-.2-2.3-.5-3.2-.9-.9-.3-1.5-.8-2-1.3-.5-.6-.8-1.3-.8-2.1s.3-1.5.8-2.1c.5-.6,1.3-1.1,2.3-1.4,1-.3,2.2-.5,3.5-.5s2,.1,2.8.3c.8.2,1.4.5,2,.9.5.4.9.7,1.1,1.2.2.4.4.8.4,1.2s-.2.7-.5.9c-.3.3-.7.4-1.1.4s-.7,0-.9-.3c-.2-.2-.4-.4-.7-.8-.3-.5-.7-1-1.2-1.3-.4-.3-1.2-.5-2.2-.5s-1.7.2-2.2.5c-.6.3-.8.7-.8,1.2s0,.5.3.7c.2.2.5.4.8.5.3.1.7.3,1,.4.3,0,.9.2,1.7.4,1,.2,1.9.4,2.7.6.8.2,1.5.5,2.1.8.6.3,1,.7,1.3,1.2.3.5.5,1.1.5,1.9h0ZM107.3,74v3.2h0c0,0-2.6,5.9-2.6,5.9h2.6v2.2h-3.6l-.8,1.9c-.3.7-.6,1.2-.8,1.5-.2.3-.6.4-1.1.4s-.8-.1-1.2-.4c-.3-.3-.5-.6-.5-.9s0-.4.1-.6c0-.2.2-.5.4-.9l4.5-9.4c.1-.3.3-.6.5-1,.2-.4.4-.7.6-.9.2-.2.5-.5.8-.6.3-.2.7-.2,1.2-.2h0ZM63.3,82.8v-7c0-.6.2-1,.5-1.3.3-.3.8-.4,1.3-.4s1,.1,1.3.4c.3.3.5.7.5,1.3v7.1c0,.8.1,1.5.3,2,.2.5.6,1,1.2,1.3.6.3,1.3.4,2.4.4s2.4-.3,3-.9c.6-.6.9-1.5.9-2.8v-7.2c0-.6.2-1,.5-1.3.3-.3.8-.4,1.3-.4s1,.1,1.3.4c.3.3.5.7.5,1.3v7c0,1.1-.1,2.1-.4,2.8-.3.8-.8,1.4-1.5,2-.6.5-1.4.8-2.2,1.1-.8.2-1.8.3-3,.3s-2.5-.1-3.5-.4c-1-.2-1.8-.6-2.4-1.1-.6-.5-1.1-1.2-1.4-1.9-.3-.8-.4-1.7-.4-2.8h0ZM98,82.9v2.8c0,.4,0,.7-.1.9,0,.2-.3.4-.5.6-.2.2-.5.4-.9.5-1.1.5-2.1.8-3.1,1-1,.2-2.1.3-3.2.3s-2.6-.2-3.7-.5c-1.1-.3-2.1-.8-2.8-1.5-.8-.7-1.4-1.4-1.8-2.4-.4-.9-.6-2-.6-3.1s.2-2.2.6-3.1c.4-.9,1-1.7,1.8-2.4.8-.7,1.8-1.2,2.9-1.5,1.1-.3,2.4-.5,3.9-.5s2.2.1,3.2.4c.9.3,1.7.6,2.2,1,.6.4,1,.8,1.3,1.3.3.4.4.8.4,1.2s-.2.7-.5.9c-.3.3-.7.4-1.2.4s-.5,0-.7-.1c-.2,0-.4-.2-.6-.4-.4-.6-.8-1-1.1-1.3-.3-.3-.7-.5-1.2-.7-.5-.2-1.2-.3-2-.3s-1.6.1-2.2.4c-.6.2-1.2.6-1.7,1-.5.4-.8,1-1.1,1.6-.2.6-.4,1.4-.4,2.1,0,1.7.5,3,1.4,3.9,1,.9,2.3,1.4,4,1.4s1.6,0,2.3-.3c.7-.2,1.5-.4,2.2-.8v-2.4h-2.8c-.7,0-1.2,0-1.5-.2-.3-.2-.5-.4-.5-.8s.1-.6.4-.8c.3-.2.7-.3,1.2-.3h4c.5,0,.9,0,1.3.1.3,0,.6.2.8.5.2.2.3.6.3,1.1Z"/>
+  <g>
+    <path class="cls-1" d="M97.3,17.6l-7.7,7.6-1,1-1-1-3.8-3.8-3.8-3.8c-.5-.5-.5-1.4,0-1.9l3.8-3.8,4.8-4.8,1,1,3.8,3.8,3.8,3.8c.5.5.5,1.4,0,1.9h0ZM100.9,15.3l-5.4-5.5-5.4-5.5-1.4-1.4-6.9,6.8-5.5,5.4c-.8.8-.8,2,0,2.7l5.4,5.5,5.4,5.5,1.4,1.4,1.4-1.4,11-10.9c.8-.8.8-2,0-2.7Z"/>
+    <path class="cls-1" d="M72.5,39.8l-7.2-7.2-.9-.9.9-.9,3.6-3.6,3.6-3.6c.5-.5,1.3-.5,1.8,0l3.6,3.6,4.5,4.5-.9.9-3.6,3.6-3.6,3.6c-.5.5-1.3.5-1.8,0h0ZM74.7,43.2l5.1-5.1,5.1-5.1,1.3-1.3-6.4-6.4-5.1-5.1c-.7-.7-1.9-.7-2.6,0l-5.1,5.1-5.2,5.1-1.3,1.3,1.3,1.3,10.2,10.3c.7.7,1.9.7,2.6,0Z"/>
+    <path class="cls-1" d="M102.8,39.9l-7.2-7.2-.9-.9.9-.9,3.6-3.6,3.6-3.6c.5-.5,1.3-.5,1.8,0l3.6,3.6,4.5,4.5-.9.9-3.6,3.6-3.6,3.6c-.5.5-1.3.5-1.8,0h0ZM104.9,43.4l5.1-5.1,5.1-5.1,1.3-1.3-6.4-6.4-5.1-5.1c-.7-.7-1.8-.7-2.6,0l-5.1,5.1-5.1,5.1-1.3,1.3,1.3,1.3,10.2,10.3c.7.7,1.9.7,2.6,0Z"/>
+    <polygon class="cls-1" points="81.1 40.9 96 41 93.8 38.8 83.2 38.8 81.1 40.9"/>
+    <polygon class="cls-1" points="97.6 42.6 79.4 42.5 77.2 44.8 99.8 44.9 97.6 42.6"/>
+    <polygon class="cls-1" points="92.2 37.2 88.6 33.5 84.8 37.2 92.2 37.2"/>
+  </g>
+  <rect class="cls-2" x=".5" y="68.6" width="176.1" height="2"/>
+</svg>
+  <div class="nav-right">
+    <span class="role-pill">Authority 2 · Unit Head</span>
+    <span class="user-name">{% if user is defined and user is not none %}{{ user.name }}{% else %}Unit Head{% endif %}</span>
+    <a href="/logout" class="signout" style="text-align: center; display: inline-block; text-decoration: none;">Sign out</a>
+  </div>
+</div>
+
+<div class="page">
+
+  <div class="budget-card">
+    <div class="budget-top">
+      <span class="budget-label">Annual Budget — Sugar &amp; Distillery Unit</span>
+      <span class="budget-fy">{% if budget is defined and budget is not none %}{{ budget.fiscal_year }}{% else %}FY 2026–27{% endif %}</span>
+    </div>
+    <div class="budget-figures">
+      <div class="budget-figure total">
+        <div class="fig-label">Allocated</div>
+        <div class="fig-value">₹{% if budget is defined and budget is not none %}{{ "{:,.2f}".format(budget.allocated_amount) }}{% else %}85,00,000{% endif %}</div>
+      </div>
+      <div class="budget-figure spent">
+        <div class="fig-label">Used (approved + pending)</div>
+        <div class="fig-value">₹{% if spent_amount is defined and spent_amount is not none %}{{ "{:,.2f}".format(spent_amount) }}{% else %}61,95,000{% endif %}</div>
+      </div>
+      <div class="budget-figure remaining">
+        <div class="fig-label">Remaining</div>
+        <div class="fig-value">₹{% if remaining_amount is defined and remaining_amount is not none %}{{ "{:,.2f}".format(remaining_amount) }}{% else %}23,05,000{% endif %}</div>
+      </div>
+    </div>
+    <div class="budget-bar-track">
+      <div class="budget-bar-fill" style="width:{% if spent_percentage is defined and spent_percentage is not none %}{{ spent_percentage }}{% else %}73{% endif %}%;"></div>
+    </div>
+    <div class="budget-bar-note"><b>{% if spent_percentage is defined and spent_percentage is not none %}{{ spent_percentage }}{% else %}73{% endif %}%</b> of the annual budget used so far this year.</div>
+  </div>
+
+  <div class="pagehead">
+    <p class="eyebrow">Approval Register</p>
+    <h1>Register</h1>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="pending">Pending your approval <span class="tab-count">{% if pending_entries is defined and pending_entries is not none %}{{ pending_entries|length }}{% else %}0{% endif %}</span></button>
+    <button class="tab" data-tab="all">Full register <span class="tab-count">{% if all_entries is defined and all_entries is not none %}{{ all_entries|length }}{% else %}0{% endif %}</span></button>
+  </div>
+
+  <!-- PENDING TAB -->
+  <div class="tabpanel active" id="tab-pending">
+
+    {% if error %}
+    <div class="rejected-note" style="margin-bottom: 20px;">
+      <b>Error:</b> {{ error }}
+    </div>
+    {% endif %}
+
+    {% if pending_entries is defined and pending_entries is not none and pending_entries %}
+      {% for entry in pending_entries %}
+      <div class="approval-card">
+        <div class="approval-top">
+          <div>
+            <div class="approval-pr">{{ entry.pr_no }}</div>
+            <div class="approval-meta">Submitted by <b>{{ entry.initiator.full_name }}</b> · cleared by <b>Authority 1</b> on {{ entry.auth1_signed_at.strftime('%d %b %Y') if entry.auth1_signed_at else '' }}</div>
+          </div>
+          <div class="status pending2">Pending your final sign-off</div>
+        </div>
+        <div class="approval-figures">
+          <div class="approval-fig"><span class="af-label">Cost</span><span class="af-value">₹{{ "{:,.2f}".format(entry.cost) }}</span></div>
+          <div class="approval-fig"><span class="af-label">Budget</span><span class="af-value">₹{{ "{:,.2f}".format(entry.budget) }}</span></div>
+          <div class="approval-fig"><span class="af-label">SR No.</span><span class="af-value">{{ entry.id }}</span></div>
+        </div>
+        <div class="approval-remarks">
+          <span class="af-label">Remarks</span>
+          <p>{{ entry.remarks or "" }}</p>
+        </div>
+        
+        {% if entry.cost > entry.budget %}
+        <div class="over-budget-flag" style="margin-bottom: 16px;">⚠ Cost exceeds stated budget by ₹{{ "{:,.2f}".format(entry.cost - entry.budget) }} — review before approving.</div>
+        {% endif %}
+        
+        <div class="approval-actions">
+          <form action="/approvals/auth2/approve/{{ entry.id }}" method="post" style="display:inline; flex:1;">
+            <button type="submit" class="btn-approve">Approve &amp; Complete</button>
+          </form>
+          <button type="button" class="btn-reject">Reject</button>
+        </div>
+        <form class="reject-box" action="/approvals/auth2/reject/{{ entry.id }}" method="post">
+          <label for="r-{{ entry.id }}">Reason for rejection (required)</label>
+          <textarea id="r-{{ entry.id }}" name="remark" placeholder="Explain what needs to change before this can be resubmitted" required></textarea>
+          <button type="submit" class="btn-confirm-reject">Confirm rejection</button>
+        </form>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p style="padding: 20px 0; color: var(--ink-soft); font-style: italic;">No pending approvals.</p>
+    {% endif %}
+
+  </div>
+
+  <!-- FULL REGISTER TAB -->
+  <div class="tabpanel" id="tab-all">
+
+    <div class="filters">
+      <input type="text" class="filter-search" placeholder="Search PR no. or remarks...">
+      <select class="filter-select">
+        <option>All statuses</option>
+        <option>Pending Authority 1</option>
+        <option>Pending Authority 2</option>
+        <option>Completed</option>
+        <option>Rejected</option>
+      </select>
+      <input type="date" class="filter-date">
+      <span class="filter-to">to</span>
+      <input type="date" class="filter-date">
+    </div>
+
+    <table class="register-table">
+      <thead>
+        <tr>
+          <th>SR</th>
+          <th>PR No.</th>
+          <th>Date</th>
+          <th>Initiator</th>
+          <th>Cost</th>
+          <th>Budget</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if all_entries is defined and all_entries is not none and all_entries %}
+          {% for entry in all_entries %}
+          <tr>
+            <td class="mono">{{ entry.id }}</td>
+            <td class="mono">{{ entry.pr_no }}</td>
+            <td>{{ entry.entry_date.strftime('%d %b %Y') if entry.entry_date.strftime is defined else entry.entry_date }}</td>
+            <td>{{ entry.initiator.full_name }}</td>
+            <td class="mono right">₹{{ "{:,.2f}".format(entry.cost) }}</td>
+            <td class="mono right">₹{{ "{:,.2f}".format(entry.budget) }}</td>
+            <td>
+              {% if entry.status == 'PENDING_AUTH1' %}
+                <span class="status pending1">With Authority 1</span>
+              {% elif entry.status == 'PENDING_AUTH2' %}
+                <span class="status pending2">With Authority 2</span>
+              {% elif entry.status == 'COMPLETED' %}
+                <span class="status completed">Completed</span>
+              {% elif entry.status == 'REJECTED' %}
+                <span class="status rejected">Rejected</span>
+              {% else %}
+                <span class="status">{{ entry.status }}</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="7" style="text-align: center; padding: 20px 0; color: var(--ink-soft); font-style: italic;">No entries in register.</td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+
+  </div>
+
+</div>
+
+<script>
+  document.querySelectorAll('.btn-reject').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const box = btn.closest('.approval-card').querySelector('.reject-box');
+      box.classList.toggle('open');
+    });
+  });
+
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tabpanel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
