@@ -39,7 +39,7 @@ The app moves each entry through the same three signatures as the paper register
 ## Screenshots
 | Login | Approver dashboard | Full register |
 |---|---|---|
-| ![Login](docs/screenshots/login.png) | ![Dashboard](docs/screenshots/authority_dashboard_pending.png) | ![Register](docs/screenshots/full_register.png) |
+| ![Login](docs/screenshots/login.jpeg) | ![Dashboard](docs/screenshots/authority.jpeg) | ![Register](docs/screenshots/full_register.jpeg) |
 
 ## Tech Stack
 | Layer | Technology |
